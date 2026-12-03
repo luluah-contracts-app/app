@@ -1,5 +1,5 @@
-const V='ctool-pwa-70';
-const FILES=['./', 'index.html', 'app.css', 'manifest.webmanifest', 'c68-1.txt', 'c68-2.txt', 'c68-3.txt'];
+const V='ctool-pwa-71';
+const FILES=['./', 'index.html', 'app.css', 'manifest.webmanifest', 'c71-1.txt', 'c71-2.txt', 'c71-3.txt'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{const cp=res.clone();caches.open(V).then(c=>c.put(e.request,cp));return res}).catch(()=>caches.match('index.html'))))});
