@@ -1,4 +1,4 @@
-const V='ctool-pwa-67';
+const V='ctool-pwa-68';
 const FILES=['./', 'index.html', 'app.css', 'manifest.webmanifest', 'app1.txt', 'app2.txt', 'app3.txt'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
